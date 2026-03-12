@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+.env
+.env.local
+.env.*.local
+
+# Build
+.next/
+out/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Misc
+*.pem
+
+# Optional docs (for your reference only; not pushed)
+ASSIGNMENT_CHECKLIST.md
+API_AND_DATA_FLOW.md
+DASHBOARD_FIX_FINAL.md
+DELIVERABLES.md
+DEPLOY_AND_REMAINING.md
+DEPLOY_LIVE.md
+DEPLOYMENT_AND_WORKFLOW.md
+ENDPOINTS_CHECKLIST.md
+FINAL_CHECKLIST_AND_RUN.md
+GET_DATABASE_URL.md
+PHASE1_ACTIONS.md
+PROJECT_STATUS.md
+RUN_BACKEND.md
+SUPABASE_SETUP.md
+SYSTEM_AUDIT_REPORT.md
+TEMPLATES_OVERLEAF_STYLE.md
