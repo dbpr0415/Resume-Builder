@@ -49,7 +49,6 @@ export const educationItemSchema = z.object({
   field: z.string().optional(),
   start_date: z.string().optional(),
   end_date: z.string().optional(),
-  description: z.string().optional(),
 });
 
 export const projectItemSchema = z.object({

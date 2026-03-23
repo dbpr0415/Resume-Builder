@@ -4,10 +4,9 @@ import type { ResumeContent } from "@/lib/types";
 
 interface ResumePreviewProps {
   content: ResumeContent;
-  title?: string;
 }
 
-export function ResumePreview({ content, title }: ResumePreviewProps) {
+export function ResumePreview({ content }: ResumePreviewProps) {
   const { personal_info, summary, work_experience, education, skills, certifications, projects } =
     content;
 

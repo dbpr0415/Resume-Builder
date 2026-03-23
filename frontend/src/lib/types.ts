@@ -24,7 +24,6 @@ export interface EducationItem {
   field: string;
   start_date: string;
   end_date: string;
-  description: string;
 }
 
 export interface ProjectItem {
@@ -81,17 +80,19 @@ export const defaultResumeContent: ResumeContent = {
   projects: [],
 };
 
-/** Sample content for template preview in gallery */
-export const sampleResumeContent: ResumeContent = {
-  personal_info: {
-    full_name: "Jane Doe",
-    email: "jane.doe@email.com",
-    phone: "+1 234 567 8900",
-    location: "San Francisco, CA",
-    linkedin: "https://linkedin.com/in/janedoe",
-    website: "https://janedoe.dev",
-    github: "https://github.com/janedoe",
-  },
+const samplePersonalInfo: PersonalInfo = {
+  full_name: "Jane Doe",
+  email: "jane.doe@email.com",
+  phone: "+1 234 567 8900",
+  location: "San Francisco, CA",
+  linkedin: "https://linkedin.com/in/janedoe",
+  website: "https://janedoe.dev",
+  github: "https://github.com/janedoe",
+};
+
+/** Classic & Pro templates — 7 sections in `section_order` (includes projects + certifications) */
+export const sampleResumeContentSevenSections: ResumeContent = {
+  personal_info: samplePersonalInfo,
   summary:
     "Full-stack developer with 5+ years of experience building web applications. Passionate about clean code and user experience.",
   work_experience: [
@@ -121,7 +122,6 @@ export const sampleResumeContent: ResumeContent = {
       field: "Computer Science",
       start_date: "2014",
       end_date: "2018",
-      description: "Graduated with honors.",
     },
   ],
   skills: ["JavaScript", "TypeScript", "React", "Node.js", "PostgreSQL"],
@@ -134,3 +134,21 @@ export const sampleResumeContent: ResumeContent = {
     },
   ],
 };
+
+/** Modern template — 5 sections in `section_order` (no projects or certifications) */
+export const sampleResumeContentFiveSections: ResumeContent = {
+  ...sampleResumeContentSevenSections,
+  projects: [],
+  certifications: [],
+};
+
+/** Sample content for gallery / modal — matches template section counts */
+export function getSampleResumeContentForSlug(slug: string): ResumeContent {
+  if (slug === "classic" || slug === "pro") {
+    return sampleResumeContentSevenSections;
+  }
+  return sampleResumeContentFiveSections;
+}
+
+/** @deprecated Prefer getSampleResumeContentForSlug — kept as full 7-section sample */
+export const sampleResumeContent = sampleResumeContentSevenSections;

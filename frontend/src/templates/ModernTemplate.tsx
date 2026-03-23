@@ -5,28 +5,36 @@ import { IconMail, IconPhone, IconLocation, IconLink } from "@/components/resume
 
 interface ModernTemplateProps {
   content: ResumeContent;
+  textScale?: number;
 }
 
-const SECTION_HEADING = "text-xs font-semibold uppercase tracking-widest text-emerald-700 border-b-2 border-emerald-600 pb-1 mt-5 first:mt-0";
+const SECTION_HEADING =
+  "font-semibold uppercase tracking-widest text-emerald-700 border-b-2 border-emerald-600 pb-1 mt-5 first:mt-0";
 
-export function ModernTemplate({ content }: ModernTemplateProps) {
+export function ModernTemplate({ content, textScale = 1 }: ModernTemplateProps) {
   const { personal_info, summary, work_experience, education, skills, certifications, projects } =
     content;
 
   const link = (url: string) => (url.startsWith("http") ? url : `https://${url}`);
 
   return (
-    <div className="min-h-[600px] rounded-xl border border-gray-200 bg-white shadow-[var(--shadow)] overflow-hidden">
+    <div className="min-h-[600px] rounded-xl border border-gray-200 bg-white shadow-[var(--shadow)]">
       <div className="flex min-h-[600px]">
         {/* Left accent bar - green */}
         <div className="w-1 shrink-0 bg-emerald-600" aria-hidden />
-        <div className="flex-1 min-w-0 p-6 text-gray-700">
+        <div
+          className="min-w-0 flex-1 break-words p-6 text-gray-700 [overflow-wrap:anywhere]"
+          style={{ fontSize: 14 * textScale }}
+        >
           {/* Header */}
           <header className="border-b-2 border-emerald-600 pb-3">
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+            <h1
+              className="font-bold tracking-tight text-gray-900"
+              style={{ fontSize: 24 * textScale }}
+            >
               {personal_info.full_name || "Your Name"}
             </h1>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-gray-600">
               {personal_info.email && (
                 <span className="flex items-center gap-1.5">
                   <IconMail /> {personal_info.email}
@@ -43,7 +51,7 @@ export function ModernTemplate({ content }: ModernTemplateProps) {
                 </span>
               )}
             </div>
-            <div className="mt-1 flex flex-wrap gap-x-4 text-sm">
+            <div className="mt-1 flex flex-wrap gap-x-4">
               {personal_info.linkedin && (
                 <a href={link(personal_info.linkedin)} className="flex items-center gap-1.5 text-emerald-600 hover:underline">
                   <IconLink /> LinkedIn
@@ -64,25 +72,34 @@ export function ModernTemplate({ content }: ModernTemplateProps) {
 
           {summary && (
             <section>
-              <h2 className={SECTION_HEADING}>Summary</h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-700">{summary}</p>
+              <h2 className={SECTION_HEADING} style={{ fontSize: 12 * textScale }}>
+                Summary
+              </h2>
+              <p className="mt-2 leading-relaxed text-gray-700">{summary}</p>
             </section>
           )}
 
           {work_experience.length > 0 && (
             <section>
-              <h2 className={SECTION_HEADING}>Experience</h2>
+              <h2 className={SECTION_HEADING} style={{ fontSize: 12 * textScale }}>
+                Experience
+              </h2>
               <ul className="mt-2 space-y-3">
                 {work_experience.map((exp, i) => (
                   <li key={i}>
                     <div className="flex justify-between items-baseline gap-2">
                       <span className="font-semibold text-gray-900">{exp.role}</span>
-                      <span className="text-xs text-gray-500 shrink-0">
+                      <span className="text-gray-500 shrink-0" style={{ fontSize: 12 * textScale }}>
                         {exp.start_date} – {exp.current ? "Present" : exp.end_date}
                       </span>
                     </div>
-                    <div className="text-sm text-gray-600">{exp.company}{exp.location ? ` · ${exp.location}` : ""}</div>
-                    {exp.description && <p className="mt-1 text-sm text-gray-700 leading-snug">{exp.description}</p>}
+                    <div className="text-gray-600">
+                      {exp.company}
+                      {exp.location ? ` · ${exp.location}` : ""}
+                    </div>
+                    {exp.description && (
+                      <p className="mt-1 break-words text-gray-700 leading-snug">{exp.description}</p>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -91,15 +108,22 @@ export function ModernTemplate({ content }: ModernTemplateProps) {
 
           {education.length > 0 && (
             <section>
-              <h2 className={SECTION_HEADING}>Education</h2>
+              <h2 className={SECTION_HEADING} style={{ fontSize: 12 * textScale }}>
+                Education
+              </h2>
               <ul className="mt-2 space-y-2">
                 {education.map((edu, i) => (
                   <li key={i}>
                     <div className="flex justify-between items-baseline gap-2">
                       <span className="font-semibold text-gray-900">{edu.degree} in {edu.field}</span>
-                      <span className="text-xs text-gray-500 shrink-0">{edu.start_date} – {edu.end_date}</span>
+                      <span
+                        className="text-gray-500 shrink-0"
+                        style={{ fontSize: 12 * textScale }}
+                      >
+                        {edu.start_date} – {edu.end_date}
+                      </span>
                     </div>
-                    <div className="text-sm text-gray-600">{edu.institution}</div>
+                    <div className="text-gray-600">{edu.institution}</div>
                   </li>
                 ))}
               </ul>
@@ -108,13 +132,23 @@ export function ModernTemplate({ content }: ModernTemplateProps) {
 
           {projects.length > 0 && (
             <section>
-              <h2 className={SECTION_HEADING}>Projects</h2>
+              <h2 className={SECTION_HEADING} style={{ fontSize: 12 * textScale }}>
+                Projects
+              </h2>
               <ul className="mt-2 space-y-2">
                 {projects.map((proj, i) => (
                   <li key={i}>
                     <div className="font-semibold text-gray-900">{proj.name}</div>
-                    {proj.description && <p className="text-sm text-gray-600">{proj.description}</p>}
-                    {proj.url && <a href={link(proj.url)} className="text-xs text-blue-600 hover:underline">{proj.url}</a>}
+                    {proj.description && <p className="text-gray-600">{proj.description}</p>}
+                    {proj.url && (
+                      <a
+                        href={link(proj.url)}
+                        className="text-blue-600 hover:underline"
+                        style={{ fontSize: 12 * textScale }}
+                      >
+                        {proj.url}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -123,15 +157,19 @@ export function ModernTemplate({ content }: ModernTemplateProps) {
 
           {certifications.length > 0 && (
             <section>
-              <h2 className={SECTION_HEADING}>Certifications</h2>
-              <p className="mt-2 text-sm text-gray-700">{certifications.join(" · ")}</p>
+              <h2 className={SECTION_HEADING} style={{ fontSize: 12 * textScale }}>
+                Certifications
+              </h2>
+              <p className="mt-2 text-gray-700">{certifications.join(" · ")}</p>
             </section>
           )}
 
           {skills.length > 0 && (
             <section>
-              <h2 className={SECTION_HEADING}>Skills</h2>
-              <p className="mt-2 text-sm text-gray-700">{skills.join(" · ")}</p>
+              <h2 className={SECTION_HEADING} style={{ fontSize: 12 * textScale }}>
+                Skills
+              </h2>
+              <p className="mt-2 text-gray-700">{skills.join(" · ")}</p>
             </section>
           )}
         </div>

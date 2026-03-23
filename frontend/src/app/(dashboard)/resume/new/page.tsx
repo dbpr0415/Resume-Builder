@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import type { Resume, Template } from "@/lib/types";
-import { sampleResumeContent } from "@/lib/types";
+import { getSampleResumeContentForSlug } from "@/lib/types";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { TemplatePreviewModal } from "@/components/templates/TemplatePreviewModal";
 import { toast } from "sonner";
@@ -18,6 +18,16 @@ export default function NewResumePage() {
   const [loading, setLoading] = useState(true);
   const [proUnlocked, setProUnlocked] = useState(false);
   const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null);
+
+  useEffect(() => {
+    try {
+      if (typeof window !== "undefined" && localStorage.getItem(PRO_UNLOCK_KEY) === "true") {
+        setProUnlocked(true);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   useEffect(() => {
     async function load() {
@@ -93,6 +103,17 @@ export default function NewResumePage() {
             <div key={i} className="h-44 animate-pulse rounded-xl bg-gray-200/70" />
           ))}
         </div>
+      ) : templates.length === 0 ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-6 py-8 text-center text-sm text-amber-950">
+          <p className="font-medium">Templates could not be loaded.</p>
+          <p className="mt-2 text-amber-900/90">
+            Check that the API is running at{" "}
+            <code className="rounded bg-white/80 px-1.5 py-0.5 text-xs">
+              {process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}
+            </code>{" "}
+            and try again.
+          </p>
+        </div>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {templates.map((template) => (
@@ -110,7 +131,9 @@ export default function NewResumePage() {
 
       <TemplatePreviewModal
         template={previewTemplate}
-        content={sampleResumeContent}
+        content={
+          previewTemplate ? getSampleResumeContentForSlug(previewTemplate.slug) : undefined
+        }
         open={!!previewTemplate}
         onClose={() => setPreviewTemplate(null)}
         onUseTemplate={handleUseFromModal}

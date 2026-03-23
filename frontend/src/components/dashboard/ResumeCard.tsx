@@ -32,7 +32,7 @@ export function ResumeCard({ resume, onDeleted, onDuplicated }: ResumeCardProps)
   async function handleDuplicate(e: React.MouseEvent) {
     e.preventDefault();
     try {
-      const { data } = await api.post<Resume>(`/api/resumes/${resume.id}/duplicate`);
+      await api.post<Resume>(`/api/resumes/${resume.id}/duplicate`);
       toast.success("Resume duplicated");
       onDuplicated();
     } catch {

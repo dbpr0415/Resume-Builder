@@ -127,7 +127,6 @@ export function ResumeForm({
           field: "",
           start_date: "",
           end_date: "",
-          description: "",
         },
       ],
     });
@@ -422,13 +421,6 @@ export function ResumeForm({
                   value={edu.end_date}
                   onChange={(e) => updateEducation(i, { end_date: e.target.value })}
                   className={inputClassSmall}
-                />
-                <textarea
-                  placeholder="Description"
-                  value={edu.description}
-                  onChange={(e) => updateEducation(i, { description: e.target.value })}
-                  rows={2}
-                  className={inputClass + " sm:col-span-2"}
                 />
               </div>
             </div>

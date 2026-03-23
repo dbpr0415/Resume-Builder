@@ -8,7 +8,7 @@ import { getResumeContentValidationErrors } from "@/lib/schemas/resumeSchema";
 import type { Resume, ResumeContent, Template } from "@/lib/types";
 import { defaultResumeContent } from "@/lib/types";
 import { ResumeForm } from "@/components/resume/ResumeForm";
-import { TemplateRenderer } from "@/components/resume/TemplateRenderer";
+import { PagedTemplatePreview } from "@/components/resume/PagedTemplatePreview";
 import { PDFDownloadButton } from "@/components/resume/PDFDownloadButton";
 import { toast } from "sonner";
 
@@ -327,7 +327,7 @@ export default function EditResumePage() {
           />
         </div>
         <div className="min-w-0">
-          <TemplateRenderer content={content} templateSlug={template?.slug ?? "modern"} />
+          <PagedTemplatePreview content={content} templateSlug={template?.slug ?? "modern"} />
         </div>
       </div>
     </div>

@@ -103,7 +103,6 @@ class EducationItem(BaseModel):
     field: str = ""
     start_date: str = ""
     end_date: str = ""
-    description: str = ""
 
 
 class ProjectItem(BaseModel):

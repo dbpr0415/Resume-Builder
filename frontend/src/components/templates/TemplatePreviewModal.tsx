@@ -2,7 +2,7 @@
 
 import type { Template } from "@/lib/types";
 import type { ResumeContent } from "@/lib/types";
-import { sampleResumeContent } from "@/lib/types";
+import { sampleResumeContentSevenSections, getSampleResumeContentForSlug } from "@/lib/types";
 import { TemplateRenderer } from "@/components/resume/TemplateRenderer";
 
 interface TemplatePreviewModalProps {
@@ -24,7 +24,9 @@ export function TemplatePreviewModal({
 }: TemplatePreviewModalProps) {
   if (!open) return null;
 
-  const data = content ?? sampleResumeContent;
+  const data =
+    content ??
+    (template ? getSampleResumeContentForSlug(template.slug) : sampleResumeContentSevenSections);
 
   return (
     <div
@@ -52,28 +54,43 @@ export function TemplatePreviewModal({
           </button>
         </div>
         <div className="max-h-[60vh] overflow-y-auto p-6">
-          <TemplateRenderer content={data} templateSlug={template?.slug ?? "modern"} />
+          {template ? (
+            <TemplateRenderer
+              key={template.id}
+              content={data}
+              templateSlug={template.slug}
+            />
+          ) : null}
         </div>
-        <div className="flex justify-end gap-3 border-t border-gray-200 px-6 py-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-[var(--foreground)] transition hover:bg-[var(--background-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:ring-offset-2"
-          >
-            Cancel
-          </button>
-          {canUse && (
+        <div className="flex flex-col gap-3 border-t border-gray-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          {template && !canUse && template.type === "paid" ? (
+            <p className="text-sm text-[var(--muted)]">
+              Unlock Premium on the card, then return here or click <span className="font-medium">Use this template</span>.
+            </p>
+          ) : (
+            <span className="hidden sm:block" />
+          )}
+          <div className="flex flex-wrap justify-end gap-3">
             <button
               type="button"
-              onClick={() => {
-                onUseTemplate();
-                onClose();
-              }}
-              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:ring-offset-2"
+              onClick={onClose}
+              className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-[var(--foreground)] transition hover:bg-[var(--background-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:ring-offset-2"
             >
-              Use this template
+              Cancel
             </button>
-          )}
+            {canUse && (
+              <button
+                type="button"
+                onClick={() => {
+                  onUseTemplate();
+                  onClose();
+                }}
+                className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:ring-offset-2"
+              >
+                Use this template
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
